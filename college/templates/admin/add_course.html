@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="/myapp/admin_addcourse_post/" method="post">
+         {% csrf_token %}
+        <label>department</label>
+        <select name="dept">
+
+            {% for i in data %}
+            <option value="{{ i.id }}">{{ i.department }} </option>
+            {% endfor %}
+        </select>
+    <label>COURSE</label>
+    <input type="text"name="course"><br>
+    <label>SEM</label>
+    <input type="text"name="sem"><br>
+                <button type="submit" class="btn-submit">Submit</button>
+
+   </form>
+</body>
+</html>
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Add Course</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+        }
+
+        .form-container{
+            width:400px;
+            background:#fff;
+            padding:35px;
+            border-radius:15px;
+            box-shadow:0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .form-container h2{
+            text-align:center;
+            margin-bottom:25px;
+            color:#333;
+        }
+
+        .form-group{
+            margin-bottom:20px;
+        }
+
+        .form-group label{
+            display:block;
+            margin-bottom:8px;
+            font-weight:bold;
+            color:#444;
+        }
+
+        .form-group input,
+        .form-group select{
+            width:100%;
+            padding:12px;
+            border:1px solid #ccc;
+            border-radius:8px;
+            font-size:15px;
+            transition:0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus{
+            border-color:#4f46e5;
+            outline:none;
+            box-shadow:0 0 5px rgba(79,70,229,0.4);
+        }
+
+        .btn-submit{
+            width:100%;
+            padding:12px;
+            background:#4f46e5;
+            border:none;
+            color:#fff;
+            font-size:16px;
+            font-weight:bold;
+            border-radius:8px;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        .btn-submit:hover{
+            background:#3730a3;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="form-container">
+        <h2>Add Course</h2>
+
+        <form action="/myapp/admin_addcourse_post/" method="post">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label>Department</label>
+                <select name="dept">
+                    {% for i in data %}
+                    <option value="{{ i.id }}">{{ i.department }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Course</label>
+                <input type="text" name="course" placeholder="Enter course name">
+            </div>
+
+            <div class="form-group">
+                <label>Semester</label>
+                <input type="text" name="sem" placeholder="Enter semester">
+            </div>
+
+            <button type="submit" class="btn-submit">Submit</button>
+        </form>
+    </div>
+
+</body>
+</html>

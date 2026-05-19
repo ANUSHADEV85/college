@@ -1,0 +1,139 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <table border="1">
+        <tr>
+        <th>S.No</th>
+        <th>Department</th>
+        <th>courses</th>
+        <th>sem</th>
+        </tr>
+        {% for i in data %}
+        <tr>
+            <td>{{forloop.counter}}</td>
+            <td>{{i.department.department}}</td>
+            <td>{{i.course}}</td>
+            <td>{{i.sem}}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Course View</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+        body{
+            background: linear-gradient(135deg, #0f172a, #2563eb);
+            min-height:100vh;
+            font-family: Arial, Helvetica, sans-serif;
+            padding:40px 20px;
+        }
+
+        .table-card{
+            background:white;
+            padding:30px;
+            border-radius:18px;
+            box-shadow:0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .title{
+            text-align:center;
+            margin-bottom:25px;
+            color:#1e3a8a;
+            font-weight:bold;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            overflow:hidden;
+            border-radius:12px;
+        }
+
+        thead{
+            background:#2563eb;
+            color:white;
+        }
+
+        th, td{
+            padding:15px;
+            text-align:center;
+            border-bottom:1px solid #e5e7eb;
+        }
+
+        tbody tr:hover{
+            background:#f1f5f9;
+            transition:0.3s;
+        }
+
+        @media(max-width:768px){
+            .table-card{
+                overflow-x:auto;
+            }
+
+            table{
+                min-width:700px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="table-card">
+
+            <h2 class="title">Course Details</h2>
+
+            <table class="table align-middle">
+
+                <thead>
+                    <tr>
+                        <th>S.No</th>
+                        <th>Department</th>
+                        <th>Course</th>
+                        <th>Semester</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for i in data %}
+                    <tr>
+
+                        <td>{{ forloop.counter }}</td>
+
+                        <td>{{ i.department.department }}</td>
+
+                        <td>{{ i.course }}</td>
+
+                        <td>{{ i.sem }}</td>
+
+                    </tr>
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Details</title>
+
+    <style>
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body{
+            background: linear-gradient(to right, #dfe9f3, #ffffff);
+            padding: 40px;
+        }
+
+        .container{
+            width: 95%;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        h1{
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+            font-size: 35px;
+            letter-spacing: 1px;
+        }
+
+        table{
+            width: 100%;
+            border-collapse: collapse;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+
+        table th{
+            background: #007bff;
+            color: white;
+            padding: 15px;
+            font-size: 15px;
+            text-transform: uppercase;
+        }
+
+        table td{
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+            color: #444;
+        }
+
+        table tr:nth-child(even){
+            background: #f8f9fa;
+        }
+
+        table tr:hover{
+            background: #eaf3ff;
+            transition: 0.3s;
+        }
+
+        img{
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 3px solid #007bff;
+            object-fit: cover;
+        }
+
+        .btn{
+            padding: 8px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .edit{
+            background: #28a745;
+        }
+
+        .delete{
+            background: #dc3545;
+        }
+
+        .edit:hover{
+            background: #218838;
+        }
+
+        .delete:hover{
+            background: #c82333;
+        }
+
+        @media(max-width:768px){
+
+            table{
+                font-size: 12px;
+            }
+
+            img{
+                width: 60px;
+                height: 60px;
+            }
+
+            h1{
+                font-size: 25px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Student Details</h1>
+
+        <table> <br
+            
+
+            <tr>
+                <th>SI.NO</th>
+                <th>NAME</th>
+                <th>PHONE</th>
+                <th>PIN</th>
+                <th>PLACE</th>
+                <th>POST</th>
+                <th>IMAGE</th>
+                <th>PARENTS NO</th>
+            </tr>
+
+            {% for i in data %}
+
+            <tr>
+
+                <td>{{ forloop.counter }}</td>
+                <td>{{ i.name }}</td>
+                <td>{{ i.phone }}</td>
+                <td>{{ i.pin }}</td>
+                <td>{{ i.place }}</td>
+                <td>{{ i.post }}</td>
+                <td>
+                    <img src="{{ i.image.url }}" alt="Student Image">
+                </td>
+                <td>{{ i.parentscontact }}</td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+        <br>
+       
+
+    </div>
+   
+
+</body>
+</html>

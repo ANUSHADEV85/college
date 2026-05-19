@@ -1,0 +1,122 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form>
+    <label>COURSE</label>
+    <input type="text"name="COURSE"><br>
+    <label>SEM</label>
+    <input type="text"name="SEM"><br>
+   </form>
+</body>
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Course Form</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background: linear-gradient(135deg, #06b6d4, #2563eb);
+        }
+
+        .form-container{
+            width:400px;
+            background:#ffffff;
+            padding:35px;
+            border-radius:16px;
+            box-shadow:0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .form-container h2{
+            text-align:center;
+            margin-bottom:25px;
+            color:#1e3a8a;
+        }
+
+        .form-group{
+            margin-bottom:20px;
+        }
+
+        .form-group label{
+            display:block;
+            margin-bottom:8px;
+            font-weight:bold;
+            color:#333;
+        }
+
+        .form-group input{
+            width:100%;
+            padding:12px;
+            border:1px solid #cbd5e1;
+            border-radius:8px;
+            font-size:15px;
+            transition:0.3s;
+        }
+
+        .form-group input:focus{
+            border-color:#2563eb;
+            outline:none;
+            box-shadow:0 0 6px rgba(37,99,235,0.3);
+        }
+
+        .submit-btn{
+            width:100%;
+            padding:12px;
+            border:none;
+            border-radius:8px;
+            background:#2563eb;
+            color:white;
+            font-size:16px;
+            font-weight:bold;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        .submit-btn:hover{
+            background:#1d4ed8;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="form-container">
+        <h2>Course Details</h2>
+
+        <form>
+
+            <div class="form-group">
+                <label>Course</label>
+                <input type="text" name="COURSE" placeholder="Enter course name">
+            </div>
+
+            <div class="form-group">
+                <label>Semester</label>
+                <input type="text" name="SEM" placeholder="Enter semester">
+            </div>
+
+            <button type="submit" class="submit-btn">Submit</button>
+
+        </form>
+    </div>
+
+</body>
+</html>
